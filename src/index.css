@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", "Noto Sans Tamil", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", "Noto Sans Tamil", ui-sans-serif, system-ui, sans-serif;
+  --color-briicks-orange: #F05228;
+  --color-briicks-orange-dark: #D43F17;
+  --color-briicks-ink: #1A1A1D;
+  --color-briicks-obsidian: #141316;
+  --color-briicks-stone: #F5F5F7;
+  --color-briicks-hairline: #DCDCE0;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: #1a1a1d;
+    background-color: #ffffff;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Crisp glass shine sweep on architectural media hover (compositor-only) */
+.builtex-shine-frame {
+  position: relative;
+  overflow: hidden;
+}
+
+.builtex-shine-frame::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 220%;
+  height: 180%;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translate(-50%, -50%) rotate(-45deg) scaleY(0);
+  opacity: 0.85;
+  pointer-events: none;
+  z-index: 2;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease;
+}
+
+.builtex-shine-frame:hover::after,
+.group:hover .builtex-shine-frame::after {
+  transform: translate(-50%, -50%) rotate(-45deg) scaleY(1.35);
+  opacity: 0;
+}
+
+/* Sharp architectural fill-wipe CTA button */
+.builtex-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.builtex-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--btn-hover-bg, #141316);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.builtex-btn:hover::after,
+.builtex-btn:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.builtex-btn .builtex-btn-arrow {
+  transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.builtex-btn:hover .builtex-btn-arrow,
+.builtex-btn:focus-visible .builtex-btn-arrow {
+  transform: translateX(3px);
+}
+
+/* Subtle vertical dashed architectural blueprint guide lines */
+.arch-grid-guides {
+  background-image: linear-gradient(
+    to right,
+    rgba(26, 26, 29, 0.1) 1px,
+    transparent 1px
+  );
+  background-size: 25% 100%;
+}
+
+/* Subtle micro-dot wave/halftone accent fading into the bottom of white FAQ sections */
+.arch-dot-fade {
+  background-image: radial-gradient(rgba(212, 63, 23, 0.36) 1px, transparent 1px);
+  background-size: 8px 8px;
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.25) 45%, rgba(0, 0, 0, 0.92) 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.25) 45%, rgba(0, 0, 0, 0.92) 100%);
+}
+
+/* Seamless horizontal brand partners marquee */
+@keyframes brand-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.brand-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: brand-marquee 42s linear infinite;
+  will-change: transform;
+}
+
+.brand-marquee-wrap:hover .brand-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .brand-marquee-track {
+    animation: none;
+  }
+
+  .builtex-shine-frame::after,
+  .builtex-btn::after,
+  .builtex-btn .builtex-btn-arrow {
+    transition: none;
+  }
+}
